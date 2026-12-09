@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   // GitHub Pages 是纯静态托管：构建产物输出到 out/，资源走子路径
-  output: isStaticExport ? 'export' : undefined,
+  output: isStaticExport ? 'export' : process.env.DOCKER_BUILD === '1' ? 'standalone' : undefined,
   basePath: basePath || undefined,
   trailingSlash: isStaticExport,
   images: { unoptimized: true },
@@ -31,3 +31,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

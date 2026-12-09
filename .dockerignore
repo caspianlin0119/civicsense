@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.data
+.uploads
+.git
+.vscode
+qa
+docs/项目计划书-文本提取.txt
+*.log
+.env.local
+public-url.txt
+tunnel.log*

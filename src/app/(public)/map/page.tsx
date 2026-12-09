@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getSession } from '@/lib/auth';
+import { IS_STATIC_DEMO } from '@/lib/runtime';
 import { listMapPoints } from '@/lib/db/backend';
 import MapExplorer from '@/components/map/MapExplorer';
 
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function MapPage() {
-  const [session, data] = await Promise.all([getSession(), listMapPoints({ limit: 400 })]);
+  // 静态导出没有请求上下文（也没有 cookies），管理视图直接关闭
+  const [session, data] = IS_STATIC_DEMO
+    ? [null, await listMapPoints({ limit: 400 })]
+    : await Promise.all([getSession(), listMapPoints({ limit: 400 })]);
 
   return (
     <MapExplorer
@@ -22,4 +26,5 @@ export default async function MapPage() {
     />
   );
 }
+
 
