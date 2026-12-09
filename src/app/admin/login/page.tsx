@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { ArrowLeft, Lock, MapPinned } from 'lucide-react';
 import LoginForm from '@/components/admin/LoginForm';
 import { LogoMark } from '@/components/ui/logo';
-import { adminCredentials, getSession } from '@/lib/auth';
+import { getSession } from '@/lib/auth';
 import { PILOT_AREA } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 export default async function AdminLoginPage() {
   const session = await getSession();
   if (session) redirect('/admin');
-
-  const admin = adminCredentials();
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
@@ -76,7 +74,7 @@ export default async function AdminLoginPage() {
           </p>
 
           <div className="mt-6">
-            <LoginForm demoEmail={admin.email} demoPassword={admin.password} />
+            <LoginForm />
           </div>
 
           <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
@@ -100,4 +98,5 @@ export default async function AdminLoginPage() {
     </div>
   );
 }
+
 

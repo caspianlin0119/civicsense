@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, KeyRound, Loader2, Mail, ShieldCheck } from 'lucide-react';
+import { KeyRound, Loader2, Mail, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/display';
 
-export default function LoginForm({ demoEmail, demoPassword }: { demoEmail: string; demoPassword: string }) {
+export default function LoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -86,23 +86,10 @@ export default function LoginForm({ demoEmail, demoPassword }: { demoEmail: stri
         {loading ? '正在验证…' : '进入管理后台'}
       </Button>
 
-      <div className="rounded-lg border border-dashed border-line-strong bg-paper/70 px-3 py-2.5">
-        <p className="text-[11px] font-medium text-ink-soft">演示账号</p>
-        <p className="mono mt-1 text-[10.5px] leading-relaxed text-muted">
-          {demoEmail} / {demoPassword}
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setEmail(demoEmail);
-            setPassword(demoPassword);
-          }}
-          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-civic hover:underline"
-        >
-          填入演示账号
-          <ArrowRight className="h-3 w-3" />
-        </button>
-      </div>
+      <p className="text-center text-[10.5px] leading-relaxed text-muted-soft">
+        账号与密码由站点管理员分配，不对外公开。
+      </p>
     </form>
   );
 }
+
