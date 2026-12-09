@@ -21,6 +21,7 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { EmptyState, Meter } from '@/components/ui/display';
 import { CATEGORIES, CATEGORY_ORDER, MAP_DEFAULT_CENTER, STATUSES, STATUS_ORDER } from '@/lib/constants';
 import type { Category, ReportStatus } from '@/lib/types';
+import { IS_STATIC_DEMO } from '@/lib/runtime';
 import { cn } from '@/lib/utils';
 
 interface MapExplorerProps {
@@ -78,6 +79,8 @@ export default function MapExplorer({
   }, []);
 
   const fetchPoints = useCallback(async () => {
+    // 静态导出没有服务端 API：数据与筛选都在浏览器内完成
+    if (IS_STATIC_DEMO) return;
     setLoading(true);
     setError(null);
     try {
@@ -116,6 +119,40 @@ export default function MapExplorer({
   useEffect(() => {
     void fetchPoints();
   }, [fetchPoints]);
+
+  // 静态演示：不发请求，用构建时的点位在浏览器内筛选
+  useEffect(() => {
+    if (!IS_STATIC_DEMO) return;
+    let list = initialPoints;
+    if (categories.length) list = list.filter((point) => categories.includes(point.category));
+    if (statuses.length) list = list.filter((point) => statuses.includes(point.status));
+    if (duration !== 'all') {
+      const cutoff = Date.now() - Number(duration) * 86_400_000;
+      list = list.filter((point) => new Date(point.created_at).getTime() >= cutoff);
+    }
+    if (minCpi > 1) list = list.filter((point) => (point.cpi ?? 0) >= minCpi);
+    const needle = query.trim().toLowerCase();
+    if (needle) {
+      list = list.filter(
+        (point) =>
+          point.public_id.toLowerCase().includes(needle) ||
+          (point.description ?? '').toLowerCase().includes(needle),
+      );
+    }
+    if (bbox) {
+      list = list.filter(
+        (point) =>
+          point.latitude >= bbox.minLat &&
+          point.latitude <= bbox.maxLat &&
+          point.longitude >= bbox.minLng &&
+          point.longitude <= bbox.maxLng,
+      );
+    }
+    setPoints(list);
+    setTotal(list.length);
+    setHidden(0);
+    setLoading(false);
+  }, [categories, statuses, duration, minCpi, query, bbox, initialPoints]);
 
   const loadDensity = useCallback(async () => {
     if (density) return;
@@ -547,4 +584,5 @@ export default function MapExplorer({
     </div>
   );
 }
+
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
+import { assetPath } from '@/lib/runtime';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
@@ -19,13 +20,13 @@ export const metadata: Metadata = {
     description: '发现问题，在地图上标出来。',
     type: 'website',
     locale: 'zh_CN',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'CivicSense 社区问题地图' }],
+    images: [{ url: assetPath('/og.png'), width: 1200, height: 630, alt: 'CivicSense 社区问题地图' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CivicSense · 社区公共设施问题地图',
     description: '发现问题，在地图上标出来。',
-    images: ['/og.png'],
+    images: [assetPath('/og.png')],
   },
   robots: {
     index: true,
@@ -47,3 +48,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+

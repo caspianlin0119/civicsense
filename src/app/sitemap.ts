@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
 
+// 静态导出时这些元数据路由必须在构建期产出
+export const dynamic = 'force-static';
+
 /** 每小时重新生成，让新公开的报告能进入站点地图 */
 export const revalidate = 3600;
 
@@ -28,3 +31,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return staticRoutes;
   }
 }
+

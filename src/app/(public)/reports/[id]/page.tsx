@@ -16,6 +16,17 @@ import { formatDateTime } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
+/** 静态导出时预生成所有公开报告；服务端渲染模式下该函数会被忽略 */
+export async function generateStaticParams() {
+  try {
+    const { listMapPoints } = await import('@/lib/db/backend');
+    const { points } = await listMapPoints({ limit: 500 });
+    return points.map((point) => ({ id: point.public_id }));
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -265,5 +276,6 @@ export default async function ReportDetailPage({ params }: { params: Promise<{ i
     </div>
   );
 }
+
 
 

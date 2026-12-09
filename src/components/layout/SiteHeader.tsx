@@ -7,11 +7,12 @@ import { ArrowUpRight, ClipboardList, Lock, Menu, Plus, X } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { ButtonLink } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { IS_STATIC_DEMO } from '@/lib/runtime';
 
 const NAV = [
   { href: '/map', label: '问题地图' },
   { href: '/report/new', label: '提交报告' },
-  { href: '/my-reports', label: '我的报告' },
+  ...(IS_STATIC_DEMO ? [] : [{ href: '/my-reports', label: '我的报告' }]),
 ];
 
 export default function SiteHeader({ transparent = false }: { transparent?: boolean }) {
@@ -61,9 +62,17 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          {IS_STATIC_DEMO ? (
+            <span className="rounded-full border border-line bg-surface px-2.5 py-1 text-[10.5px] text-muted">
+              静态演示站
+            </span>
+          ) : null}
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:bg-paper-deep hover:text-ink"
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:bg-paper-deep hover:text-ink',
+              IS_STATIC_DEMO && 'hidden',
+            )}
           >
             <Lock className="h-3.5 w-3.5" strokeWidth={1.8} />
             管理后台
@@ -98,10 +107,12 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                 <ArrowUpRight className="h-4 w-4 text-muted-soft" />
               </Link>
             ))}
-            <Link href="/admin" className="flex items-center justify-between py-3 text-sm font-medium text-muted">
-              管理后台
-              <Lock className="h-4 w-4" />
-            </Link>
+            {IS_STATIC_DEMO ? null : (
+              <Link href="/admin" className="flex items-center justify-between py-3 text-sm font-medium text-muted">
+                管理后台
+                <Lock className="h-4 w-4" />
+              </Link>
+            )}
           </nav>
           <ButtonLink href="/report/new" className="mt-3 w-full" size="md">
             <ClipboardList className="h-4 w-4" />
@@ -112,3 +123,4 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
     </header>
   );
 }
+

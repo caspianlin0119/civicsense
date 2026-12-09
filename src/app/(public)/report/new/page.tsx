@@ -4,6 +4,7 @@ import ReportForm from '@/components/report/ReportForm';
 import { ButtonLink } from '@/components/ui/button';
 import { Alert, Card, SectionLabel } from '@/components/ui/display';
 import { isReadOnlyMode } from '@/lib/db/store';
+import { IS_STATIC_DEMO } from '@/lib/runtime';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function NewReportPage() {
-  if (await isReadOnlyMode()) {
+  if (IS_STATIC_DEMO || (await isReadOnlyMode())) {
     return (
       <div className="mx-auto max-w-[640px] px-5 py-16">
         <Card className="overflow-hidden">
@@ -28,7 +29,7 @@ export default async function NewReportPage() {
           </div>
           <div className="px-6 py-6">
             <p className="text-[13px] leading-relaxed text-muted">
-              当前部署是只读演示环境，数据不会写入数据库，因此提交入口已关闭。
+              当前是静态演示站点（数据为构建时快照），没有服务端可供写入，因此提交入口已关闭。
               你仍然可以查看地图、报告详情和统计页面。
             </p>
             <Alert tone="neutral" className="mt-4">
@@ -55,3 +56,4 @@ export default async function NewReportPage() {
 
   return <ReportForm />;
 }
+

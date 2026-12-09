@@ -1,4 +1,5 @@
 import { clsx, type ClassValue } from 'clsx';
+import { assetPath } from './runtime';
 
 export function cn(...inputs: ClassValue[]): string {
   return clsx(inputs);
@@ -103,9 +104,10 @@ export function nextPublicId(existing: string[], now: Date = new Date()): string
 
 export function imageUrl(storagePath: string): string {
   if (!storagePath) return '';
-  if (storagePath.startsWith('/')) return storagePath;
-  if (storagePath.startsWith('seed/')) return `/seed/${storagePath.slice('seed/'.length)}`;
-  return `/api/uploads/${storagePath.replace(/^uploads\//, '')}`;
+  if (/^https?:\/\//.test(storagePath)) return storagePath;
+  if (storagePath.startsWith('seed/')) return assetPath(`/seed/${storagePath.slice('seed/'.length)}`);
+  if (storagePath.startsWith('/')) return assetPath(storagePath);
+  return assetPath(`/api/uploads/${storagePath.replace(/^uploads\//, '')}`);
 }
 
 export function sortedUnique<T>(items: T[]): T[] {
@@ -115,3 +117,4 @@ export function sortedUnique<T>(items: T[]): T[] {
 export function slugifyId(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9-]/g, '');
 }
+

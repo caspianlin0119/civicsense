@@ -21,6 +21,18 @@ AI 只提供建议；位置公开前经过网格模糊。
 
 ---
 
+## 0. 永久在线地址（一次性部署）
+
+点击下面这个按钮，用 GitHub 账号登录 Render 即可（**不需要手机号、不需要信用卡**），
+它会读取仓库里的 `render.yaml` 自动建服务、生成密钥并部署：
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/caspianlin0119/civicsense)
+
+- 大约 3–5 分钟构建完成，得到一个永久的 `https://civicsense-xxxx.onrender.com`
+- 免费实例闲置 15 分钟后休眠，再次访问会有约 30 秒冷启动
+- Render 免费实例磁盘是临时的，所以线上是只读演示（浏览/地图/详情/统计正常，提交会提示只读）
+- 要让线上也能提交，注册 Supabase（邮箱即可）→ 执行 `docs/schema.sql` → 在 Render 里加三个环境变量：
+  `DATA_BACKEND=supabase`、`SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`
 ## 1. 快速开始
 
 环境要求：Node.js ≥ 20.9（本项目在 Node 22.23 上构建与验证）。
@@ -436,6 +448,7 @@ src/lib/db/backend.ts          按 DATA_BACKEND 分发；对两套实现做编�
 
 代码以 [MIT](LICENSE) 许可发布，可自由用于学习、二次开发与部署。
 演示图片来自 Wikimedia Commons，各自授权与署名见 [public/seed/CREDITS.md](public/seed/CREDITS.md)。
+
 
 
 

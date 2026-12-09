@@ -1,0 +1,29 @@
+# Render Blueprint
+# 一键部署：https://render.com/deploy?repo=https://github.com/caspianlin0119/civicsense
+#
+# 说明：
+#   - Render 免费实例的文件系统是临时的，应用会自动进入「只读演示模式」：
+#     浏览、地图、报告详情、统计可用，提交与审核会提示只读。
+#   - 需要真正持久化时，注册 Supabase（邮箱即可）并执行 docs/schema.sql，
+#     然后把 DATA_BACKEND=supabase 与 SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 填进环境变量。
+services:
+  - type: web
+    name: civicsense
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: DATA_BACKEND
+        value: local
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@civicsense.local
+      - key: ADMIN_PASSWORD
+        generateValue: true
