@@ -1,0 +1,357 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f6f5f1;
+  --color-paper-deep: #efeee8;
+  --color-surface: #ffffff;
+  --color-ink: #101a1f;
+  --color-ink-soft: #23343c;
+  --color-muted: #63737b;
+  --color-muted-soft: #8a979d;
+  --color-line: #e3e0d7;
+  --color-line-strong: #cfcabe;
+
+  --color-civic: #0e6f58;
+  --color-civic-deep: #0a5342;
+  --color-civic-soft: #e5f2ec;
+  --color-civic-glow: #b9e3d3;
+
+  --color-amber: #c2711d;
+  --color-amber-soft: #fbeee0;
+  --color-rose: #9f1239;
+  --color-rose-soft: #fbe9ee;
+  --color-violet: #6d3bd1;
+  --color-violet-soft: #f0ebfb;
+  --color-blue: #1d4ed8;
+  --color-blue-soft: #e8edfc;
+
+  --font-sans:
+    'Inter Variable', 'Inter', 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --shadow-card: 0 1px 2px rgba(16, 26, 31, 0.04), 0 8px 24px -16px rgba(16, 26, 31, 0.18);
+  --shadow-lift: 0 2px 4px rgba(16, 26, 31, 0.05), 0 18px 40px -24px rgba(16, 26, 31, 0.28);
+  --shadow-panel: 0 24px 60px -32px rgba(16, 26, 31, 0.35);
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-civic);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-civic);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+/* ---------- utilities ---------- */
+
+@utility grid-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(16, 26, 31, 0.09) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@utility card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-line) 88%, transparent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* ---------- leaflet 主题覆写 ---------- */
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9e7e0;
+  z-index: 0;
+}
+
+/* 底图去饱和：让瓦片退到背景，站点颜色成为视觉焦点 */
+.leaflet-tile-pane {
+  filter: saturate(0.22) contrast(1.02) brightness(1.06);
+}
+
+.leaflet-control-attribution {
+  font-family: var(--font-mono);
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: #4b5a61 !important;
+  padding: 2px 6px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #0e6f58 !important;
+}
+
+.leaflet-bar,
+.leaflet-touch .leaflet-bar {
+  border: 1px solid var(--color-line-strong) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.leaflet-bar a,
+.leaflet-touch .leaflet-bar a {
+  color: var(--color-ink) !important;
+  background: #fff !important;
+  border-bottom-color: var(--color-line) !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-size: 17px !important;
+}
+
+.leaflet-bar a:hover {
+  background: var(--color-civic-soft) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--shadow-lift);
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 232px !important;
+  line-height: 1.45;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+}
+
+.leaflet-popup-close-button {
+  color: #fff !important;
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 18px !important;
+  line-height: 22px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* 小屏上给底部浮动操作条留出空间 */
+@media (max-width: 1023px) {
+  .leaflet-bottom.leaflet-left {
+    margin-bottom: 58px;
+  }
+  .leaflet-bottom.leaflet-right {
+    margin-bottom: 58px;
+  }
+}
+
+.cs-pin {
+  background: transparent;
+  border: none;
+}
+
+.cs-pin-inner {
+  --pin-color: #0e6f58;
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px 999px 999px 3px;
+  transform: rotate(-45deg);
+  background: var(--pin-color);
+  border: 2.5px solid #fff;
+  box-shadow: 0 4px 10px rgba(16, 26, 31, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-pin-inner svg {
+  transform: rotate(45deg);
+  width: 13px;
+  height: 13px;
+  color: #fff;
+}
+
+.cs-pin-inner.is-ring {
+  background: #fff;
+  border-color: var(--pin-color);
+}
+
+.cs-pin-inner.is-ring svg {
+  color: var(--pin-color);
+}
+
+.cs-pin-inner.is-faded {
+  opacity: 0.62;
+}
+
+.cs-pin-inner.is-selected {
+  width: 34px;
+  height: 34px;
+  box-shadow:
+    0 0 0 6px rgba(14, 111, 88, 0.18),
+    0 6px 16px rgba(16, 26, 31, 0.4);
+}
+
+.cs-cluster {
+  background: transparent;
+  border: none;
+}
+
+.cs-cluster-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: rgba(16, 26, 31, 0.9);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(16, 26, 31, 0.35);
+}
+
+.cs-cluster-inner[data-size='lg'] {
+  width: 52px;
+  height: 52px;
+  font-size: 13px;
+  background: rgba(14, 111, 88, 0.94);
+}
+
+.cs-popup {
+  font-family: var(--font-sans);
+}
+
+.cs-popup img {
+  display: block;
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+}
+
+.cs-popup-body {
+  padding: 9px 11px 11px;
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes cs-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 111, 88, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(14, 111, 88, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 111, 88, 0);
+  }
+}
+
+@keyframes cs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: cs-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pulse-ring {
+  animation: cs-pulse 2.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "civicsense",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CivicSense — AI 驱动的社区公共设施问题识别与地图分析平台",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run lint && npm run test",
+    "db:reset": "node scripts/reset-db.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "qa": "node scripts/qa.mjs",
+    "seed:images": "node scripts/fetch-seed-images.mjs && node scripts/finalize-seed-images.mjs",
+    "evaluate": "tsx scripts/evaluate.ts",
+    "publish:github": "node scripts/publish-github.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@supabase/supabase-js": "^2.120.0",
+    "clsx": "^2.1.1",
+    "leaflet": "1.9.4",
+    "lucide-react": "0.577.0",
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.3",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^22.19.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.29",
+    "puppeteer-core": "^26.0.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
+
+

@@ -1,0 +1,335 @@
+[Normal] CivicSense
+[Normal] AI 驱动的社区公共设施问题识别与地图分析平台
+[Normal] 纯软件版 · 面向 DeepSeek Harness 的可实施项目计划书
+[Normal] 版本：1.0    |    项目周期：约 16–20 周    |    项目形式：个人独立开发
+[Normal] 核心原则：先做出一个真正可用的社区问题地图系统，再逐步加入 AI 识别与智能分析。
+[Heading 1] 目录
+[List Bullet] 1. 项目概述与定位
+[List Bullet] 2. 目标用户与真实使用场景
+[List Bullet] 3. MVP 功能范围与边界
+[List Bullet] 4. 用户流程与页面结构
+[List Bullet] 5. 地图模块设计
+[List Bullet] 6. AI 与算法模块
+[List Bullet] 7. 技术架构与技术选型
+[List Bullet] 8. 数据库设计
+[List Bullet] 9. API 接口设计
+[List Bullet] 10. DeepSeek Harness 开发方式与分阶段提示词
+[List Bullet] 11. 16–20 周开发计划
+[List Bullet] 12. 测试与验收标准
+[List Bullet] 13. 数据、隐私与安全规范
+[List Bullet] 14. 项目成果与申请展示
+[List Bullet] 附录 A：首版页面清单
+[List Bullet] 附录 B：可直接交给 Harness 的总控提示词
+[Heading 1] 1. 项目概述与定位
+[Normal] CivicSense 是一个面向普通社区居民的公共设施问题收集、地图可视化与辅助分析平台。居民可以通过网页提交道路破损、垃圾桶满溢等公共空间问题，并在地图上查看附近已公开的问题；社区管理者可以在管理后台核实报告、查看问题分布、识别可能的重复报告，并根据透明的规则获得处理优先级建议。
+[Normal] 本版本完全采用软件实现，不包含 ESP32、传感器或其他硬件。项目重点是地图交互、地理数据管理、图像辅助分类、重复报告识别、优先级评分和管理端数据分析。AI 输出只作为辅助信息，所有正式状态与处理决定均由人工确认。
+[Heading 2] 1.1 项目研究问题
+[Normal] How can a map-based software platform combine user-generated reports, image-assisted classification, and geospatial analysis to improve the visibility and prioritization of community infrastructure issues?
+[Heading 2] 1.2 项目成功的定义
+[List Bullet] 居民能够在手机或电脑上完成一条问题报告，并在地图上看到其位置。
+[List Bullet] 管理员能够在地图和列表中查看、筛选、核实及更新报告状态。
+[List Bullet] 系统能够提示疑似重复报告，而不是静默地自动合并。
+[List Bullet] 系统能够用清晰、可解释的规则生成优先级建议。
+[List Bullet] AI 分类可以被用户或管理员修正，并记录修正结果以供评估。
+[List Bullet] 项目能够通过测试数据和小规模、经许可的试点展示实际可用性。
+[Heading 1] 2. 目标用户与真实使用场景
+[Heading 2] 2.1 典型场景
+[List Bullet] 场景 A：居民发现人行道附近有明显路面破损，打开 CivicSense，上传照片，地图定位到问题附近，确认类别并提交。
+[List Bullet] 场景 B：另一位居民在相近位置提交类似问题，系统根据距离、时间和图片相似度提示审核人员检查是否重复。
+[List Bullet] 场景 C：管理员打开地图，筛选“待核实”与“高优先级”问题，查看某片区问题密度和持续时间，再决定是否需要进一步现场核实。
+[List Bullet] 场景 D：审核人员确认问题已处理后更新状态，居民端显示“已处理”及更新时间。
+[Heading 1] 3. MVP 功能范围与边界
+[Normal] 为了保证个人开发可完成，第一版只实现一个完整闭环。不要一开始就加入复杂社交功能、即时通讯、自动派单或多城市运营。
+[Heading 2] 3.1 首版问题类别
+[List Bullet] Road Damage：明显坑洼、路面破损、铺装缺失等可从照片观察到的现象。
+[List Bullet] Overflowing Bins：垃圾桶明显满溢或周边垃圾堆积。
+[Normal] 类别判断必须限于照片中可观察到的现象。系统不能仅凭一张照片断言地下管线故障、路灯电路损坏或某设施违反了具体法规。
+[Heading 1] 4. 用户流程与页面结构
+[Heading 2] 4.1 居民端流程
+[List Number] 进入首页 → 选择“提交问题”。
+[List Number] 上传一张或多张照片（首版建议限制为 1–3 张）。
+[List Number] 选择问题位置：优先使用浏览器定位；用户也可以在地图上手动拖动标记。定位失败时必须允许手动选点。
+[List Number] 系统调用 AI 分类服务，返回建议类别和置信度；居民确认或手动更改类别。
+[List Number] 填写可选描述，检查位置与照片后提交。
+[List Number] 提交成功后显示报告编号、当前状态和地图位置。
+[Heading 2] 4.2 管理端流程
+[List Number] 管理员登录后台。
+[List Number] 在地图或列表中查看新报告，按类别、状态、时间和优先级筛选。
+[List Number] 打开报告详情，查看照片、位置、AI 建议、用户选择和疑似重复报告。
+[List Number] 人工确认类别和真实性；选择“待处理 / 已确认 / 已处理 / 无效 / 疑似重复”等状态。
+[List Number] 系统根据规则更新优先级；管理员可填写调整原因。
+[List Number] 在统计页查看报告数量、类别比例、状态分布和热点区域。
+[Heading 2] 4.3 页面清单
+[Heading 1] 5. 地图模块设计
+[Normal] 地图是 CivicSense 的核心界面，而不是装饰性组件。居民需要通过地图确认报告位置，管理员需要通过地图理解问题的空间分布。
+[Heading 2] 5.1 推荐方案
+[Normal] 建议第一版使用 React Leaflet（Leaflet 的 React 封装）和 OpenStreetMap 兼容底图服务。正式公开部署前，必须阅读所选瓦片服务的使用政策、署名要求、缓存限制和流量规则；不要把公共演示瓦片服务当作无限量免费生产服务。
+[Heading 2] 5.2 地图必须具备的交互
+[List Bullet] 报告点位：不同类别使用不同图标；不同状态可用不同描边或透明度。
+[List Bullet] 聚合显示：缩放较小时将相近报告聚合为数字标记，避免点位重叠。
+[List Bullet] 点位详情：点击标记后展示缩略图、类别、状态、提交时间和报告详情入口。
+[List Bullet] 筛选：按类别、状态、时间范围和优先级筛选；筛选条件要同步影响地图和列表。
+[List Bullet] 定位：允许用户授权浏览器定位；拒绝授权或定位失败时可手动选点。
+[List Bullet] 地图选点：点击地图放置标记；允许拖动标记微调位置。
+[List Bullet] 热力图：管理员可切换普通点位图与密度热力图；热力图表达报告密度，不等同于真实风险等级。
+[List Bullet] 隐私模糊：公开地图不显示精确到私人住宅门口的敏感位置；可按网格或适当偏移显示。
+[Heading 2] 5.3 地理数据字段
+[Heading 2] 5.4 地图技术注意事项
+[List Bullet] 地图坐标统一使用 WGS84（EPSG:4326）。前端显示时注意 GeoJSON 坐标顺序为 [longitude, latitude]。
+[List Bullet] 不要把用户浏览器定位视为绝对准确；显示精度范围并允许手动修正。
+[List Bullet] 地图只显示审核通过或符合公开规则的报告；未审核报告可仅在管理端可见。
+[List Bullet] 地图点位数量增加后使用服务端分页、视野范围查询和点位聚合，不要一次性下载全部历史记录。
+[Heading 1] 6. AI 与算法模块
+[Heading 2] 6.1 AI 图像分类
+[Normal] AI 的任务是给出“可能属于哪一类”的建议，而不是替用户或管理员作最终判断。第一版可采用可替换的视觉模型 API；如果所用 DeepSeek Harness 环境没有直接可用的视觉模型接口，就将图像识别封装成独立服务，连接支持图片输入的模型服务，或先使用人工类别选择作为降级方案。
+[Heading 2] 6.2 模型接口适配层
+[Normal] 不要把某一家模型供应商写死在业务代码中。建立 classifyImage() 适配函数，输入图片地址或安全的图片数据，输出固定字段：category、confidence、reason、model_name、model_version。未来更换模型时，前端和数据库不需要重写。
+[Heading 2] 6.3 疑似重复报告检测
+[Normal] MVP 先使用可解释的规则算法，不依赖复杂深度学习。对新报告与近期报告进行候选匹配：
+[List Bullet] 空间条件：两条报告之间的地理距离小于设定阈值（例如 30–60 米，需根据社区道路尺度调整）。
+[List Bullet] 时间条件：两条报告提交时间相隔不超过设定窗口（例如 14 天）。
+[List Bullet] 类别条件：类别相同或属于可比较类别。
+[List Bullet] 可选视觉条件：后期用图片 embedding 计算余弦相似度，作为额外提示。
+[Normal] 系统输出 suspected_duplicate_of 或候选报告列表，并展示匹配原因。只有审核人员确认后，才将报告标记为重复。
+[Heading 2] 6.4 优先级评分 Civic Priority Index
+[Normal] 建议先采用 1–5 分的可解释规则评分，不让 AI 直接给出看似权威但无法解释的结论。
+[Normal] CPI = 0.40 × Severity + 0.25 × Exposure + 0.20 × Frequency + 0.15 × Duration
+[Normal] 权重只是初始研究假设，必须在试点中向居民或社区工作人员征求意见并记录调整理由。优先级只用于帮助排序，不代表官方危险等级、维修承诺或专业工程评估。
+[Heading 1] 7. 技术架构与技术选型
+[Normal] 为了适配个人开发和 AI 编程 Harness，采用成熟、文档丰富、可分模块生成的技术栈。避免一开始拆成大量微服务。
+[Heading 2] 7.1 系统架构
+[Normal] 居民浏览器 / 管理员浏览器
+[Normal]         ↓
+[Normal] Next.js 前端（页面、表单、地图、仪表盘）
+[Normal]         ↓
+[Normal] 服务端 API / Server Actions（输入校验、权限检查、业务逻辑）
+[Normal]         ↓
+[Normal] Supabase：PostgreSQL + Auth + Storage
+[Normal]         ↘  AI 分类 Adapter（外部视觉模型服务，可替换）
+[Normal]         ↘  地理查询与算法模块（距离、重复候选、CPI、热力数据）
+[Normal]         ↓
+[Normal] 管理员审核与状态更新 → 地图和统计视图
+[Heading 2] 7.2 为什么不建议首版使用过多技术
+[Normal] 个人项目最常见的风险不是技术不够先进，而是服务太多、部署太复杂、调试链条太长。首版优先使用一个 Next.js 应用和一个 Supabase 项目；AI 分类作为独立接口接入。只有在确实遇到性能或部署限制时，再把 AI 或分析模块拆成单独 Python 服务。
+[Heading 1] 8. 数据库设计
+[Heading 2] 8.1 重要数据规则
+[List Bullet] 每条报告必须有有效类别、经纬度、状态和创建时间。
+[List Bullet] 图片只允许指定 MIME 类型和合理大小；服务端再次校验文件，不只依赖前端。
+[List Bullet] AI 原始分类与人工最终分类分开保存，不能覆盖模型原始输出。
+[List Bullet] 所有管理员操作写入状态历史，保留谁在何时做了什么修改。
+[List Bullet] 用户角色不能由普通用户自行提交或修改；管理员权限必须在服务端验证。
+[List Bullet] 删除报告时按数据保留政策处理图片和关联记录；不要无期限保存不必要的个人数据。
+[Heading 1] 9. API 接口设计
+[Normal] 下列接口是逻辑设计。若使用 Supabase 客户端和 Server Actions，可将其实现为服务端函数，不必强制每项都单独建立 REST 路由。
+[Heading 2] 9.1 创建报告请求示例
+[Normal] {
+  "category": "road_damage",
+  "description": "路面有明显破损",
+  "latitude": 35.6812,
+  "longitude": 139.7671,
+  "image_paths": ["reports/example-001.jpg"]
+}
+[Heading 2] 9.2 返回示例
+[Normal] {
+  "id": "report_uuid",
+  "status": "pending_review",
+  "category": "road_damage",
+  "created_at": "2026-12-09T10:00:00Z"
+}
+[Heading 1] 10. DeepSeek Harness 开发方式与分阶段提示词
+[Normal] 这里把 DeepSeek Harness 作为代码生成、文件编辑、运行和调试的开发环境使用。不同 Harness 版本可调用的工具、终端权限和项目工作区能力可能不同，因此本计划不假定它拥有某个特定内置地图或数据库插件。地图、数据库和 AI 都通过标准 Web 技术及公开 SDK/API 接入。
+[Heading 2] 10.1 Harness 使用原则
+[List Bullet] 先让 Harness 阅读项目规格并生成目录结构，不要一次性要求它生成整个完整网站。
+[List Bullet] 每次只交付一个可运行模块；完成后要求它列出改动文件、运行命令、测试结果和未解决问题。
+[List Bullet] 所有密钥放在环境变量中，例如 .env.local；禁止把 API Key 写进前端代码或提交到 GitHub。
+[List Bullet] 地图先用测试点位和公开底图跑通，再接入真实数据库。
+[List Bullet] AI 分类先定义稳定的 JSON 输出结构，再连接模型服务。
+[List Bullet] 每个阶段都要运行 lint、typecheck 和基本测试；不要只凭页面截图判断完成。
+[List Bullet] 让 Harness 先解释计划再改文件；涉及数据库迁移、权限策略和删除数据时，先审阅 SQL。
+[Heading 2] 10.2 阶段提示词（可复制使用）
+[Heading 3] Prompt 1 — 项目骨架
+[Normal] 你是资深全栈工程师。请根据 CivicSense 项目规格建立 Next.js + React + TypeScript + Tailwind CSS 项目。先只创建项目骨架、路由占位页面、共享布局、导航栏和基础设计系统。不要接入数据库、地图或 AI。要求移动端响应式、代码结构清晰、组件可复用。完成后列出文件树、安装命令、启动命令和你尚未实现的部分。
+[Heading 3] Prompt 2 — 地图页面
+[Normal] 请为 CivicSense 实现 /map 地图页面，使用 Leaflet 和 React Leaflet。先用本地 mockReports 数据，不连接数据库。实现 OpenStreetMap 兼容底图、报告标记、不同类别图标、点击弹窗、类别/状态筛选、地图点位与右侧列表联动、缩放级别变化时的基本点位处理。允许用户点击地图选取坐标。注意 GeoJSON 坐标顺序与隐私提示。完成后提供手动测试步骤。
+[Heading 3] Prompt 3 — 报告提交
+[Normal] 请实现 /report/new 报告提交页面。字段包括照片上传、类别、描述、地图选点和定位精度提示。定位授权失败时必须能手动选点。先使用 mock submit 函数，不连接生产数据库。加入图片格式/大小校验、加载状态、错误提示和提交成功页。不要在页面中显示或记录不必要的个人信息。
+[Heading 3] Prompt 4 — Supabase 数据层
+[Normal] 请为 CivicSense 接入 Supabase。设计 profiles、reports、report_images、ai_classifications、duplicate_candidates、priority_scores、report_status_history 表，并生成可审阅的 SQL migration。为图片配置 Storage bucket。设计 Row Level Security：普通用户只能创建报告并读取允许公开的字段；管理员操作必须服务端验证。不要把 service role key 暴露到浏览器。先解释权限策略，再生成 SQL 和客户端封装。
+[Heading 3] Prompt 5 — 地图接真实数据
+[Normal] 请把 /map 从 mockReports 改为 Supabase 数据。实现按地图当前边界查询、类别/状态筛选、分页或合理数量限制。地图点位与列表必须共享同一筛选状态。公开页面不得返回待审核报告的私人信息。请为查询和错误状态编写测试，并说明如何检查地图是否发生重复请求。
+[Heading 3] Prompt 6 — AI 分类 Adapter
+[Normal] 请创建独立的 image classification adapter。输入为经过校验的图片，输出严格 JSON：category、confidence、reason、model_name、model_version。允许类别为 road_damage、overflowing_bins、other、uncertain。模型供应商通过环境变量配置；若没有可用视觉模型密钥，必须返回明确的 unavailable 状态并允许用户手动选择类别。不要伪造模型结果，也不要把 AI 建议当作最终类别。
+[Heading 3] Prompt 7 — 重复检测与优先级
+[Normal] 请实现两个独立、可测试的算法模块。重复候选：按地理距离、时间间隔和类别一致性筛选近期报告，只输出候选和匹配原因，不自动合并。优先级：CPI = 0.40*Severity + 0.25*Exposure + 0.20*Frequency + 0.15*Duration，各项 1–5 分；输出总分、分项和解释。权重应配置化。为边界情况编写单元测试。
+[Heading 3] Prompt 8 — 管理后台
+[Normal] 请实现管理员仪表盘、报告审核列表、报告详情审核面板和分析页面。支持按类别、状态、日期、优先级筛选；管理员可修正类别、确认疑似重复、更新状态和填写理由。每次状态变化必须写入 report_status_history。统计图表与地图筛选条件保持一致。权限不足时显示安全错误，不允许只靠前端隐藏按钮来保护数据。
+[Heading 3] Prompt 9 — 测试与上线检查
+[Normal] 请对 CivicSense 做上线前检查：运行 lint、TypeScript typecheck、单元测试和关键流程测试；检查图片上传限制、RLS、管理员权限、地图数据范围查询、错误处理、移动端布局和环境变量。列出所有发现的问题，按严重程度排序。不要自行删除数据库数据或更改生产密钥。
+[Heading 1] 11. 16–20 周开发计划
+[Normal] 建议每周投入约 6–8 小时；如果没有 Web 开发基础，可把周期延长到 24–28 周。不要为了赶进度牺牲权限和隐私测试。
+[Heading 1] 12. 测试与验收标准
+[Heading 2] 12.1 建议量化指标
+[List Bullet] 报告提交成功率：在有效输入下达到 95% 以上（测试环境目标）。
+[List Bullet] 地图首屏可交互时间：在常见网络和测试设备上记录并持续优化，不预先承诺固定数值。
+[List Bullet] AI 分类：在独立测试集上报告 Macro-F1、Precision、Recall 和混淆矩阵；不只展示准确率。
+[List Bullet] 重复候选：人工标注一组样本，报告 Precision、Recall、F1 和误报情况。
+[List Bullet] 审核效率：记录管理员处理一条报告所需时间，并与无地图/无筛选的基线流程比较。
+[Heading 1] 13. 数据、隐私与安全规范
+[List Bullet] 试点前取得学校、监护人及社区组织所需的许可；不要独自前往危险道路或夜间采集。
+[List Bullet] 只拍摄公共设施本身，避免拍到可识别的人脸、车牌、门牌号和私人空间；上传前尽可能自动模糊或人工裁切。
+[List Bullet] 向试点参与者说明收集什么数据、用途、谁能访问、保存多久，以及如何要求删除。
+[List Bullet] 公开地图使用模糊化位置；管理端才可在确有必要时查看更精确坐标。
+[List Bullet] 不要收集居民的身份证件、电话号码、家庭住址等与问题报告无关的信息。
+[List Bullet] API Key、数据库密码和服务端密钥必须放在环境变量；严禁提交到 GitHub。
+[List Bullet] 管理员权限必须由服务端校验；隐藏前端按钮不等于安全。
+[List Bullet] 为上传文件设置格式、大小、访问权限和保留周期；防止任意文件上传。
+[List Bullet] 项目不得宣称已经代表市政部门接单或保证维修；报告状态必须准确表达实际进度。
+[Heading 1] 14. 项目成果与申请展示
+[Heading 2] 14.1 申请材料中应强调什么
+[Normal] 重点写清楚你发现了什么具体问题、为什么选择地图与地理数据、你如何处理 AI 不确定性、如何避免重复报告误合并、如何保护用户位置隐私，以及试点反馈如何改变产品设计。不要把模型调用包装成自主训练，也不要把测试目标写成已经实现的结果。
+[Heading 1] 附录 A：首版页面清单
+[List Bullet] 首页：产品说明、进入地图、提交问题。
+[List Bullet] 地图页：底图、点位、聚合、筛选、点位详情、手动选点。
+[List Bullet] 新建报告页：照片、类别、位置、描述、AI 建议、确认提交。
+[List Bullet] 报告详情页：报告编号、照片、位置（公开模糊化）、类别、状态和时间。
+[List Bullet] 管理员登录页：认证与错误状态。
+[List Bullet] 管理员仪表盘：待审核数量、已确认数量、已处理数量、近期趋势。
+[List Bullet] 审核列表页：搜索、筛选、分页、状态操作。
+[List Bullet] 审核详情页：AI 原始结果、人工类别、重复候选、CPI 评分与状态历史。
+[List Bullet] 分析页：分类柱状图、状态分布、时间趋势、地图热力层。
+[Heading 1] 附录 B：可直接交给 Harness 的总控提示词
+[Normal] 你现在是 CivicSense 项目的全栈技术负责人和资深工程师。请严格按照以下约束逐步开发，不要一次性生成所有功能。
+
+产品：CivicSense，一个面向社区居民的公共设施问题收集、地图可视化与辅助分析 Web 平台。纯软件项目，不包含硬件。
+首版类别：road_damage、overflowing_bins、other、uncertain。
+技术栈：Next.js、React、TypeScript、Tailwind CSS、Leaflet/React Leaflet、Supabase PostgreSQL、Supabase Storage；地理查询优先使用 PostGIS；图表使用 Recharts 或 ECharts。
+角色：居民、管理员。居民可提交报告和查看允许公开的报告；管理员可审核、修正类别、处理疑似重复、更新状态和查看分析。
+核心要求：地图必须可交互；支持浏览器定位和手动选点；支持点位、弹窗、聚合、筛选、热力图；地图与列表筛选状态一致。
+AI 要求：分类模型通过独立 Adapter 接入，输出结构化 JSON；AI 不确定或服务不可用时必须允许人工选择；保存模型原始结果与人工最终结果；不得伪造推理结果。
+算法要求：重复检测先用距离、时间和类别规则生成候选，不自动合并；优先级采用可解释 CPI 规则，所有评分保留分项和理由。
+安全要求：密钥只放服务端环境变量；启用数据库行级安全；管理员权限必须服务端验证；校验上传文件；公开地图模糊化敏感位置；不要收集无关个人信息。
+工程要求：使用清晰模块结构、TypeScript 类型、错误处理、加载状态、空状态和响应式布局；每完成一个阶段运行 lint、typecheck 和测试；输出修改文件、运行方式、测试结果和已知问题。
+
+开发顺序：1 项目骨架；2 mock 地图；3 报告表单；4 Supabase 数据库与权限；5 地图接真实数据；6 AI Adapter；7 重复检测与 CPI；8 管理后台；9 测试与部署。
+现在先不要写代码。请先根据以上要求给出详细实施拆分、目录结构、数据库关系草案和第一阶段验收标准，等待确认后再开始。
+[Heading 1] 结论与执行建议
+[Normal] 建议你把第一阶段目标定为：在浏览器中完成一张真正可交互的社区问题地图，并能通过地图选点提交一条带照片的模拟报告。这个垂直切片跑通后，再接数据库、AI 分类和管理后台。这样即使 Harness 在某个复杂模块上生成不稳定代码，项目仍然能逐步交付，而不会陷入一次性生成大型系统后无法调试的局面。
+
+=== TABLES ===
+--- table 0 ---
+项目要素 | 定义
+项目名称 | CivicSense — Community Infrastructure Intelligence Platform
+核心问题 | 社区公共设施问题分散在聊天群、电话或口头反馈中，缺少统一、可视化、可追踪的记录
+主要用户 | 普通居民、社区志愿者/审核人员、社区管理者
+首版问题类别 | 道路破损（Road Damage）、垃圾桶满溢（Overflowing Bins）
+产品形态 | 响应式 Web 应用：居民端 + 管理后台 + 交互式地图
+核心价值 | 把零散问题转化为结构化、可定位、可核实、可分析的数据
+项目边界 | 不替代市政部门、不自动派发维修任务、不判断法律责任、不公开居民个人信息
+--- table 1 ---
+用户 | 主要需求 | 可执行操作
+居民 | 快速反馈附近公共设施问题；了解问题是否已被记录 | 提交照片、选择类别、确认位置、查看公开问题
+审核人员 | 判断报告是否真实、是否重复、信息是否足够 | 查看照片与位置、修改类别、标记重复、要求补充信息
+管理员 | 了解问题集中区域和处理进度 | 查看地图、筛选、调整优先级、更新状态、导出汇总
+--- table 2 ---
+模块 | MVP 必须实现 | 暂不实现
+账户 | 匿名/轻量用户标识；管理员登录 | 复杂角色组织架构、社交登录矩阵
+报告提交 | 照片、类别、描述、地图选点/定位、提交时间 | 语音识别、视频上传、多语言自动翻译
+地图 | 报告点位、聚合、类别筛选、状态筛选、点位详情 | 实时交通、室内地图、路线导航
+AI 分类 | 上传后给出类别建议和置信度；用户可修改 | 完全自动定案、从零训练大型视觉模型
+重复检测 | 按位置+时间+类别做规则筛查；可选图片相似度 | 无人审核的自动合并
+优先级 | 可解释的规则评分与排序 | 自动决定维修资源或公共预算
+后台 | 审核、状态更新、筛选、基础统计 | 多部门审批流、复杂工单系统
+数据分析 | 分类统计、状态统计、热点区域可视化 | 预测城市级故障趋势
+--- table 3 ---
+页面 | 路由建议 | 主要内容
+首页 | / | 项目介绍、地图预览、提交入口、使用说明
+问题地图 | /map | 全屏地图、点位聚合、筛选器、详情侧栏
+提交报告 | /report/new | 照片上传、位置选择、类别确认、描述
+报告详情 | /reports/[id] | 照片、位置、状态、时间、报告信息
+管理员登录 | /admin/login | 管理员认证
+管理仪表盘 | /admin | 关键数字、近期报告、待审核列表
+报告审核 | /admin/reports | 表格、筛选、批量查看（不批量自动定案）
+分析页面 | /admin/analytics | 热力图、分类统计、时间趋势、优先级分布
+--- table 4 ---
+方案 | 定位 | 建议
+Leaflet + OpenStreetMap 瓦片 | 轻量、学习成本低、React 集成成熟 | MVP 首选，适合点位、弹窗、图层和简单热力图
+MapLibre GL JS | 矢量地图、样式定制、较强的地图表现能力 | 第二阶段或需要更丰富地图样式时升级
+PostgreSQL + PostGIS | 地理数据存储和空间查询 | 报告数据超过简单演示规模后建议启用；可从第一版直接使用
+--- table 5 ---
+字段 | 类型 | 说明
+latitude | DOUBLE PRECISION | 纬度，范围 -90 至 90
+longitude | DOUBLE PRECISION | 经度，范围 -180 至 180
+location_point | GEOGRAPHY(POINT, 4326) | PostGIS 地理点，建议经度在前、纬度在后
+location_accuracy_m | INTEGER | 浏览器定位精度（米），允许为空
+public_location | GEOGRAPHY(POINT, 4326) | 可选：经过隐私处理后供公开地图使用的位置
+--- table 6 ---
+输入 | 输出 | 处理规则
+图片文件、可选用户描述 | 建议类别、置信度、简短理由 | 返回结构化 JSON；不把模型自由文本直接写入数据库
+模型建议类别 | Road Damage / Overflowing Bins / Other / Uncertain | 低置信度时标记为 Uncertain，要求人工选择
+用户/管理员修正 | 最终确认类别 | 保留 AI 原始结果与人工修正结果，用于后续评估
+--- table 7 ---
+指标 | 含义 | 评分参考
+Severity | 可见问题严重程度 | 1=轻微；5=明显影响正常通行或公共使用
+Exposure | 潜在受影响范围 | 1=影响范围很小；5=可能影响较多使用者
+Frequency | 重复报告/反复出现情况 | 1=单次报告；5=多次独立报告
+Duration | 问题持续时间 | 1=刚发现；5=持续较长时间
+--- table 8 ---
+层级 | 推荐技术 | 用途
+前端 | Next.js + React + TypeScript | 居民端、管理端、页面路由和组件
+样式 | Tailwind CSS | 快速建立统一、响应式界面
+地图 | React Leaflet + Leaflet | 地图底图、点位、聚合、弹窗
+后端/数据库 | Supabase（PostgreSQL） | 数据表、认证、文件存储、服务端访问
+地理扩展 | PostGIS（Supabase 项目支持情况需确认） | 距离计算、范围查询、空间聚类
+AI 服务 | 独立的视觉模型 API Adapter | 图片分类，可替换供应商
+图表 | Recharts 或 ECharts | 管理端统计图表
+部署 | Vercel + Supabase | 前端部署与数据库/存储托管
+版本管理 | Git + GitHub | 代码版本、README、Issue 和迭代记录
+--- table 9 ---
+表名 | 关键字段 | 用途
+profiles | id, display_name, role, created_at | 用户资料与角色；role 由可信管理员设置
+reports | id, category, description, latitude, longitude, status, created_at, updated_at, created_by | 问题主记录
+report_images | id, report_id, storage_path, mime_type, created_at | 报告图片元数据
+ai_classifications | id, report_id, category, confidence, reason, model_name, model_version, created_at | 保存 AI 原始建议
+duplicate_candidates | id, report_id, candidate_report_id, distance_m, time_gap_hours, score, review_status | 保存疑似重复匹配结果
+priority_scores | id, report_id, severity, exposure, frequency, duration, cpi, updated_by, reason | 优先级评分与调整原因
+report_status_history | id, report_id, old_status, new_status, changed_by, note, created_at | 记录状态变更历史
+--- table 10 ---
+接口 | 方法 | 功能 | 权限
+/api/reports | POST | 创建报告并保存图片元数据 | 居民
+/api/reports | GET | 按地图范围、类别、状态、时间查询报告 | 公开字段/管理员字段分离
+/api/reports/:id | GET | 获取报告详情 | 公开字段/管理员字段分离
+/api/reports/:id/status | PATCH | 更新报告状态并写入历史 | 管理员
+/api/ai/classify | POST | 调用视觉分类 Adapter | 已通过文件校验的报告
+/api/reports/:id/duplicates | GET | 查看疑似重复候选 | 管理员
+/api/reports/:id/priority | PUT | 创建或更新优先级评分 | 管理员
+/api/analytics/summary | GET | 获取统计摘要 | 管理员
+/api/analytics/heatmap | GET | 获取地图密度数据 | 管理员
+--- table 11 ---
+阶段 | 周数 | 任务 | 阶段验收
+需求与设计 | 第 1–2 周 | 确定试点范围、画用户流程、页面草图、数据字段、地图方案 | 规格书、流程图、页面线框图
+前端骨架 | 第 3–4 周 | Next.js 项目、导航、首页、地图 mock 页面、响应式布局 | 可运行的前端原型
+地图核心 | 第 5–6 周 | 底图、点位、弹窗、筛选、手动选点、点位聚合 | 地图交互完整且手机端可用
+报告提交 | 第 7–8 周 | 照片上传 UI、表单校验、位置确认、提交反馈 | 可用 mock 数据完成完整报告流程
+数据库与权限 | 第 9–10 周 | Supabase、表结构、Storage、认证、RLS | 真实数据可创建、读取，越权测试通过
+AI 分类 | 第 11–12 周 | 模型 Adapter、结构化结果、置信度处理、人工修正 | 模型可用时返回结果；不可用时可靠降级
+算法与后台 | 第 13–15 周 | 重复候选、CPI、审核流程、状态历史、统计页 | 管理员可审核、排序和更新状态
+测试与优化 | 第 16–17 周 | 功能测试、地图性能、隐私检查、移动端优化 | 关键验收清单通过
+试点与成果 | 第 18–20 周 | 经许可的小规模试用、反馈、修复、研究报告与演示 | 试点报告、演示视频、GitHub 文档
+--- table 12 ---
+测试领域 | 测试内容 | 验收标准
+报告流程 | 提交完整/缺字段/错误图片/定位失败 | 错误输入被拦截；定位失败可手动选点；成功后生成唯一报告
+地图 | 筛选、弹窗、点位与列表同步、移动端 | 筛选结果一致；点位可查看；窄屏布局可用
+地理数据 | 坐标边界、坐标顺序、范围查询 | 无经纬度颠倒；无效坐标拒绝写入
+权限 | 普通用户访问后台 API、修改他人报告 | 服务端拒绝未授权操作；RLS 生效
+AI | 低置信度、模型不可用、模型超时 | 显示不确定/不可用；始终允许人工选类别
+重复检测 | 同地点近时间、远距离、不同类别 | 候选结果合理；不会自动合并
+优先级 | 评分边界、缺失字段、权重变更 | 结果可复算、可解释；评分范围正确
+隐私 | 公开地图、图片访问、用户信息 | 不暴露不必要个人信息和精确私人位置
+--- table 13 ---
+成果 | 具体内容 | 展示价值
+在线产品 Demo | 居民端、地图、提交、管理后台 | 证明能把系统从概念做到可操作产品
+GitHub 仓库 | 源代码、README、部署说明、架构图、版本记录 | 体现独立开发和工程规范
+技术报告 | 系统架构、地图设计、算法、权限和隐私设计 | 体现工程设计能力
+实验报告 | AI 分类评估、重复检测评估、优先级排序分析 | 体现数据意识和研究方法
+社区试点报告 | 经许可的用户反馈、问题记录、改进前后对比 | 证明项目不只是自我演示
+演示视频 | 3–5 分钟：提交→地图→审核→分析 | 方便招生官或评审快速理解

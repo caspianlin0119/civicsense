@@ -1,0 +1,207 @@
+[
+  {
+    "file": "seed/bin-dumpsters.jpg",
+    "category": "overflowing_bins",
+    "alt": "dumpsters"
+  },
+  {
+    "file": "seed/bin-full-litter-bin-high-street-ruardean-gloucestershire-geograp.jpg",
+    "category": "overflowing_bins",
+    "alt": "full litter bin high street ruardean gloucestershire geograp"
+  },
+  {
+    "file": "seed/bin-full-litter-bin-llanhilleth-geograph-org-uk-7553213.jpg",
+    "category": "overflowing_bins",
+    "alt": "full litter bin llanhilleth"
+  },
+  {
+    "file": "seed/bin-full-litter-bin-mill-street-newport-geograph-org-uk-8065322.jpg",
+    "category": "overflowing_bins",
+    "alt": "full litter bin mill street newport"
+  },
+  {
+    "file": "seed/bin-full-litter-bin-on-the-west-side-of-malpas-road-newport-geog.jpg",
+    "category": "overflowing_bins",
+    "alt": "full litter bin on the west side of malpas road newport geog"
+  },
+  {
+    "file": "seed/bin-full-litter-bin-rowan-way-malpas-newport-geograph-org-uk-504.jpg",
+    "category": "overflowing_bins",
+    "alt": "full litter bin rowan way malpas newport"
+  },
+  {
+    "file": "seed/bin-litter-bin-rubbish-lordship-lane-tottenham-london-england-1.jpg",
+    "category": "overflowing_bins",
+    "alt": "litter bin rubbish lordship lane tottenham london england 1"
+  },
+  {
+    "file": "seed/bin-litter-bin-rubbish-mount-pleasant-road-tottenham-london-engl.jpg",
+    "category": "overflowing_bins",
+    "alt": "litter bin rubbish mount pleasant road tottenham london engl"
+  },
+  {
+    "file": "seed/bin-litter-bin-rubbish-tottenham-london-england-1.jpg",
+    "category": "overflowing_bins",
+    "alt": "litter bin rubbish tottenham london england 1"
+  },
+  {
+    "file": "seed/bin-ljubljana-trash.jpg",
+    "category": "overflowing_bins",
+    "alt": "ljubljana trash"
+  },
+  {
+    "file": "seed/bin-overflowing-rubbish-bin-at-sports-stadium.jpg",
+    "category": "overflowing_bins",
+    "alt": "overflowing rubbish bin at sports stadium"
+  },
+  {
+    "file": "seed/bin-overflowing-rubbish-bin-zwijndrecht-2023-01.jpg",
+    "category": "overflowing_bins",
+    "alt": "overflowing rubbish bin zwijndrecht 2023 01"
+  },
+  {
+    "file": "seed/bin-overflowing-rubbish-bin-zwijndrecht-2023-02.jpg",
+    "category": "overflowing_bins",
+    "alt": "overflowing rubbish bin zwijndrecht 2023 02"
+  },
+  {
+    "file": "seed/bin-overflowing-waste-bins-tottenham-n15.jpg",
+    "category": "overflowing_bins",
+    "alt": "overflowing waste bins tottenham n15"
+  },
+  {
+    "file": "seed/bin-rubbish-bin-overflowing-mount-pleasant-road-tottenham-london.jpg",
+    "category": "overflowing_bins",
+    "alt": "rubbish bin overflowing mount pleasant road tottenham london"
+  },
+  {
+    "file": "seed/bin-rubbish-bin-shlisselburg.jpg",
+    "category": "overflowing_bins",
+    "alt": "rubbish bin shlisselburg"
+  },
+  {
+    "file": "seed/bin-wheelie-bins-overflowing-rubbish-dongola-road-tottenham-lond.jpg",
+    "category": "overflowing_bins",
+    "alt": "wheelie bins overflowing rubbish dongola road tottenham lond"
+  },
+  {
+    "file": "seed/other-broken-bollard.jpg",
+    "category": "other",
+    "alt": "broken bollard"
+  },
+  {
+    "file": "seed/other-damaged-roadside-post-geograph-org-uk-1188032.jpg",
+    "category": "other",
+    "alt": "damaged roadside post"
+  },
+  {
+    "file": "seed/other-damaged-sluice-valve-marker-llandudno-junction-geograph-org-.jpg",
+    "category": "other",
+    "alt": "damaged sluice valve marker llandudno junction geograph org"
+  },
+  {
+    "file": "seed/other-traffic-bollard-broken-and-decrepit-on-philip-lane-tottenham.jpg",
+    "category": "other",
+    "alt": "traffic bollard broken and decrepit on philip lane tottenham"
+  },
+  {
+    "file": "seed/road-002-damaged-road-surface-background-cracked-asphalt-blacktop.jpg",
+    "category": "road_damage",
+    "alt": "002 damaged road surface background cracked asphalt blacktop"
+  },
+  {
+    "file": "seed/road-a-pothole-in-dilova-street-in-kyiv.jpg",
+    "category": "road_damage",
+    "alt": "a pothole in dilova street in kyiv"
+  },
+  {
+    "file": "seed/road-asphaltdamageset002.jpg",
+    "category": "road_damage",
+    "alt": "asphaltdamageset002"
+  },
+  {
+    "file": "seed/road-banbury-s-bretch-hill-pothole-2010.jpg",
+    "category": "road_damage",
+    "alt": "banbury s bretch hill pothole 2010"
+  },
+  {
+    "file": "seed/road-broken-sidewalk-la.jpg",
+    "category": "road_damage",
+    "alt": "broken sidewalk la"
+  },
+  {
+    "file": "seed/road-cracked-pavement-1.jpg",
+    "category": "road_damage",
+    "alt": "cracked pavement 1"
+  },
+  {
+    "file": "seed/road-cracked-pavement-2.jpg",
+    "category": "road_damage",
+    "alt": "cracked pavement 2"
+  },
+  {
+    "file": "seed/road-damaged-asphalt-surface-1.jpg",
+    "category": "road_damage",
+    "alt": "damaged asphalt surface 1"
+  },
+  {
+    "file": "seed/road-damaged-asphalt-surface-2.jpg",
+    "category": "road_damage",
+    "alt": "damaged asphalt surface 2"
+  },
+  {
+    "file": "seed/road-damaged-asphalt-surface-3.jpg",
+    "category": "road_damage",
+    "alt": "damaged asphalt surface 3"
+  },
+  {
+    "file": "seed/road-damaged-asphalt-surface-4.jpg",
+    "category": "road_damage",
+    "alt": "damaged asphalt surface 4"
+  },
+  {
+    "file": "seed/road-damaged-asphalt-surface-5.jpg",
+    "category": "road_damage",
+    "alt": "damaged asphalt surface 5"
+  },
+  {
+    "file": "seed/road-pothole-big.jpg",
+    "category": "road_damage",
+    "alt": "pothole big"
+  },
+  {
+    "file": "seed/road-pothole-in-an-asphalt-pavement.jpg",
+    "category": "road_damage",
+    "alt": "pothole in an asphalt pavement"
+  },
+  {
+    "file": "seed/road-pothole-in-limerock-road-gilchrist-county-florida.jpg",
+    "category": "road_damage",
+    "alt": "pothole in limerock road gilchrist county florida"
+  },
+  {
+    "file": "seed/road-pothole-in-villeray-montr-al.jpg",
+    "category": "road_damage",
+    "alt": "pothole in villeray montr al"
+  },
+  {
+    "file": "seed/road-pothole-on-huntington-creek-road.jpg",
+    "category": "road_damage",
+    "alt": "pothole on huntington creek road"
+  },
+  {
+    "file": "seed/road-pothole-on-local-road-in-county-monaghan.jpg",
+    "category": "road_damage",
+    "alt": "pothole on local road in county monaghan"
+  },
+  {
+    "file": "seed/road-potholes-at-the-junction-of-philip-lane-n15-and-mount-pleasa.jpg",
+    "category": "road_damage",
+    "alt": "potholes at the junction of philip lane n15 and mount pleasa"
+  },
+  {
+    "file": "seed/road-potholes-in-a-road-in-gaborone.jpg",
+    "category": "road_damage",
+    "alt": "potholes in a road in gaborone"
+  }
+]
