@@ -26,3 +26,11 @@ yarn-error.log*
 .vercel
 *.tsbuildinfo
 /docs/*.pdf
+
+# 本地隧道运行时文件
+cloudflared.log
+cloudflared.log.err
+tunnel.log*
+tunnel-watch*.log
+public-url.txt
+server.log

@@ -1,5 +1,8 @@
 # CivicSense · 社区公共设施问题地图
 
+> **线上演示**：<https://gate-jelsoft-textbook-notebooks.trycloudflare.com>
+> （临时隧道，进程或机器重启后地址会变；正式部署见第 9 节）
+
 > AI 驱动的社区公共设施问题识别与地图分析平台 —— 纯软件实现，面向 DeepSeek Harness 的可实施项目。
 
 居民拍照上报 → 地图定位 → AI 辅助分类 → 人工核实 → 状态公开。所有正式判断由人做出，
@@ -433,6 +436,7 @@ src/lib/db/backend.ts          按 DATA_BACKEND 分发；对两套实现做编�
 
 代码以 [MIT](LICENSE) 许可发布，可自由用于学习、二次开发与部署。
 演示图片来自 Wikimedia Commons，各自授权与署名见 [public/seed/CREDITS.md](public/seed/CREDITS.md)。
+
 
 
 
