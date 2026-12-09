@@ -21,9 +21,12 @@ services:
         value: 22.23.5
       - key: DATA_BACKEND
         value: local
+      - key: CIVICSENSE_READ_ONLY
+        value: '1'
       - key: AUTH_SECRET
         generateValue: true
       - key: ADMIN_EMAIL
         value: admin@civicsense.local
       - key: ADMIN_PASSWORD
         generateValue: true
+

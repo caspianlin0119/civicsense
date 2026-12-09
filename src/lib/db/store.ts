@@ -142,8 +142,14 @@ export async function loadDb(): Promise<Database> {
 export const READ_ONLY_MESSAGE =
   '当前是只读演示站点：数据不会被保存。要启用提交与审核，请按 README 部署自己的实例（本地存储或 Supabase）。';
 
-/** 只读模式（内存演示数据）判定，供页面展示提示 */
+/**
+ * 只读模式判定，供页面展示提示。
+ * 除了文件系统不可写，也支持用环境变量显式开启：
+ * 例如 Render / Railway 的磁盘是「可写但重启即丢」，这种情况下必须强制只读，
+ * 否则用户提交的报告会在下次部署后无声消失。
+ */
 export async function isReadOnlyMode(): Promise<boolean> {
+  if (process.env.CIVICSENSE_READ_ONLY === '1') return true;
   await ensureSeeded();
   return readOnly;
 }
@@ -171,3 +177,4 @@ export async function resetDb(): Promise<Database> {
   await writeDb(seeded);
   return seeded;
 }
+
