@@ -33,6 +33,11 @@ AI 只提供建议；位置公开前经过网格模糊。
 - Render 免费实例磁盘是临时的，所以线上是只读演示（浏览/地图/详情/统计正常，提交会提示只读）
 - 要让线上也能提交，注册 Supabase（邮箱即可）→ 执行 `docs/schema.sql` → 在 Render 里加三个环境变量：
   `DATA_BACKEND=supabase`、`SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`
+**Netlify（免费档不需要信用卡，官方 Next.js 运行时）**
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/caspianlin0119/civicsense)
+
+点按钮 → GitHub 授权 → 直接 Deploy，`netlify.toml` 已配置好构建与只读模式，无需额外环境变量。
 ## 1. 快速开始
 
 环境要求：Node.js ≥ 20.9（本项目在 Node 22.23 上构建与验证）。
@@ -448,6 +453,7 @@ src/lib/db/backend.ts          按 DATA_BACKEND 分发；对两套实现做编�
 
 代码以 [MIT](LICENSE) 许可发布，可自由用于学习、二次开发与部署。
 演示图片来自 Wikimedia Commons，各自授权与署名见 [public/seed/CREDITS.md](public/seed/CREDITS.md)。
+
 
 
 

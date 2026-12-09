@@ -1,0 +1,19 @@
+# Netlify 部署配置
+# 一键部署：https://app.netlify.com/start/deploy?repository=https://github.com/caspianlin0119/civicsense
+#
+# Next.js 由官方的 @netlify/plugin-nextjs 处理（SSR、Route Handler 都会转成 Netlify Functions）。
+# Netlify 的文件系统是只读的，应用会自动进入「只读演示模式」：
+# 浏览、地图、报告详情、统计可用；提交与审核会明确提示只读。
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22.23.5"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # 只读演示：避免用户在临时环境提交的数据随实例回收消失
+  CIVICSENSE_READ_ONLY = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
